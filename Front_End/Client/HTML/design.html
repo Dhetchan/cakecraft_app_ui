@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Design Your Cake</title>
+        <link rel="stylesheet" href="../CSS/design.css" />
+        <!--Js-->
+        <script src="../JS/index.js" defer></script>
+        <script src="../JS/nav.js" defer></script>
+        <script src="../JS/design.js" defer></script>
+    </head>
+    <body>
+
+        <h2>Design Your Cake</h2>
+        <p>Sketch, write or add decorations to your cake idea below.</p>
+
+        <div class="toolbar">
+            <button id="draw-mode">Draw</button>
+            <button id="select-mode">Select</button>
+            <button id="add-text">Add Text</button>
+            <button id="clear-all">Clear</button>
+            <button id="save-img">Save Design</button>
+            <a href="index.html">
+                <button> Back to Home</button>
+            </a>
+        </div>
+
+        <div id="canvas-container">
+            <canvas id="design-canvas"></canvas>
+        </div>
+
+        <!-- Fabric.js -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,158 @@
+/* ===============================
+  Global
+=============================== */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+}
+
+/* ===============================
+   Products List
+=============================== */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  border-radius: 15px;
+  background-color: var(--color-bg-light);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-img img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-title {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.product-desc {
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.price-amount {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.price-amount .price {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-add {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-add:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Search box styling */
+.filter-container input#searchBox {
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+  transition: var(--transition-base);
+}
+
+.filter-container input#searchBox:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 6px rgba(215, 25, 31, 0.5);
+}
+
+/* Filter container button style */
+.filter-container select {
+  background-color: var(--color-primary); /* Red button */
+  color: var(--color-white); /* Text white */
+  border: 2px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 2rem 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+  appearance: none; /* remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+}
+
+/* Dropdown arrow */
+.filter-container::after {
+  content: "\25BC"; /* down arrow */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-white); /* arrow color matches button */
+  font-size: 0.7rem;
+}
+
+/* Dropdown options style (white background) */
+.filter-container select option {
+  background-color: var(--color-white); /* options white */
+  color: var(--color-text); /* option text color */
+  padding: 0.5rem 1rem;
+}
+
+/* On focus */
+.filter-container select:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 6px rgba(215, 25, 31, 0.789);
+}
+
+/* Search box styling */
+.filter-container input#searchBox {
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+  transition: var(--transition-base);
+}
+
+.filter-container input#searchBox:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 6px rgba(215, 25, 31, 0.5);
+}

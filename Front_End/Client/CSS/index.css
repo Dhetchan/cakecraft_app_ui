@@ -1,0 +1,393 @@
+/* ===============================
+  CakeCraft -Red Theme
+=============================== */
+
+/* Root Design Tokens */
+:root {
+  --color-primary: #d71920; /* red */
+  --color-primary-dark: #b50f17;
+  --color-bg: #ffffff;
+  --color-bg-light: #fff5f5;
+  --color-text: #2b2b2b;
+  --color-white: #ffffff;
+
+  --font-family-base: "Poppins", sans-serif;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 20px rgba(215, 25, 32, 0.25);
+  --transition-base: 0.3s ease;
+}
+
+/* ===============================
+  Global
+=============================== */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+}
+
+/* ===============================
+  Hero Section
+=============================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* full-screen hero */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Video fills background perfectly */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Soft red overlay on top of the video */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(
+    215,
+    25,
+    31,
+    0.06
+  ); /* red overlay with slight transparency */
+  z-index: 1;
+}
+
+/* Center content block */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  background: rgba(215, 25, 31, 0.845); /* transparent red */
+  backdrop-filter: blur(5px); /* frosted glass effect */
+  border: 2px solid rgba(215, 25, 31, 0.223); /* transparent red border */
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  max-width: 650px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Headline */
+.hero-content h1 {
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Paragraph */
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #f8f8f8;
+}
+
+/* Button */
+.btn-shop {
+  background-color: #d71920;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 0.8rem 2rem;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-shop:hover {
+  background-color: #b50f17;
+  transform: scale(1.05);
+}
+
+/* Responsive scaling for headline & paragraph */
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-content {
+    padding: 2rem 1.5rem;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .btn-shop {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   Buttons
+=============================== */
+.btn-shop {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  transition: var(--transition-base);
+  box-shadow: 0 4px 10px rgba(215, 25, 32, 0.25);
+}
+
+.btn-shop:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+}
+
+/* ===============================
+   Products
+=============================== */
+/* Products Section */
+.carousel-inner .card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition-base);
+}
+
+.carousel-inner .card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-title {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.card-text {
+  color: #555;
+}
+/* Filter container button style */
+.filter-container select {
+  background-color: var(--color-primary); /* Red button */
+  color: var(--color-white); /* Text white */
+  border: 2px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 2rem 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+  appearance: none; /* remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+}
+
+/* Dropdown arrow */
+.filter-container::after {
+  content: "\25BC"; /* down arrow */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-white); /* arrow color matches button */
+  font-size: 0.7rem;
+}
+
+/* Dropdown options style (white background) */
+.filter-container select option {
+  background-color: var(--color-white); /* options white */
+  color: var(--color-text); /* option text color */
+  padding: 0.5rem 1rem;
+}
+
+/* On focus */
+.filter-container select:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 6px rgba(215, 25, 31, 0.789);
+}
+
+/* ===============================
+   Design Section
+=============================== */
+.design-section {
+  background-color: var(--color-bg-light);
+}
+
+.design-box {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  transition: var(--transition-base);
+}
+
+.design-box:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-5px);
+}
+
+.design-box h2 {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.design-img-inside {
+  width: 180px;
+  transition: var(--transition-base);
+}
+
+.design-img-inside:hover {
+  transform: scale(1.05);
+}
+
+/* ===============================
+   Contact Section
+=============================== */
+.contact-section {
+  background-color: var(--color-bg);
+}
+
+.contact-form {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.contact-form .form-label {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.contact-form .form-control {
+  border: 1px solid var(--color-primary);
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.2);
+}
+
+.customer-reviews {
+  background-color: var(--color-bg-light);
+}
+
+.customer-reviews h2 {
+  color: var(--color-primary);
+}
+
+/* ===============================
+   Reviews
+=============================== */
+.review-card {
+  border-radius: var(--radius-lg);
+  padding: 2rem 1rem;
+  transition: var(--transition-base);
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.review-card .card-text {
+  color: #555;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.review-card h5 {
+  color: var(--color-primary-dark);
+}
+
+.review-card small {
+  color: #888;
+}
+
+/* ===============================
+   Footer
+=============================== */
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.footer a {
+  color: var(--color-white);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer .social-icons a {
+  color: var(--color-white);
+  font-size: 1.3rem;
+  margin: 0 8px;
+  transition: var(--transition-base);
+}
+
+.footer .social-icons a:hover {
+  color: var(--color-bg-light);
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+}
+
+/* ===============================
+   Responsive
+=============================== */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .design-box {
+    text-align: center;
+  }
+  .design-img-inside {
+    margin-top: 1rem;
+  }
+}

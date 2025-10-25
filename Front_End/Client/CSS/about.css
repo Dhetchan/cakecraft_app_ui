@@ -1,0 +1,197 @@
+/* ===============================
+   About Page Sections - Red Theme
+=============================== */
+
+/* ---------- Our Story Section ---------- */
+.our-story {
+  background-color: var(--color-bg-light);
+  color: var(--color-text);
+}
+
+.our-story h2 {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.our-story p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  text-align: center;
+}
+
+/* ---------- Our Values Section ---------- */
+.our-values {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.our-values h2 {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.value-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 2rem 1rem;
+  transition: var(--transition-base);
+  border: 2px solid #eee;
+}
+
+.value-card i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.value-card h5 {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.value-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+
+/* ---------- Our Team Section ---------- */
+.our-team {
+  background-color: var(--color-bg-light);
+}
+
+.our-team h2 {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.team-member img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.team-member img:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-hover);
+}
+
+.team-member h6 {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.team-member p {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* ---------- Fun Facts Section ---------- */
+.fun-facts {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.fun-facts h2 {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.fun-facts h3 {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.fun-facts p {
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .value-card {
+    margin-bottom: 2rem;
+  }
+
+  .team-member {
+    margin-bottom: 2rem;
+  }
+
+  .fun-facts h3 {
+    font-size: 1.5rem;
+  }
+
+  .fun-facts p {
+    font-size: 0.95rem;
+  }
+}
+
+/* ===============================
+   Scroll Animations
+=============================== */
+
+/* Initial hidden state */
+.fade-up,
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+/* When active (after scroll into view) */
+.fade-up.active,
+.fade-in.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slight variation for fade-in only */
+.fade-in {
+  transform: translateY(0);
+}
+
+/* Optional: stagger delay for child elements */
+.our-values .value-card,
+.our-team .team-member,
+.fun-facts .col-md-3 {
+  transition-delay: 0.2s;
+}
+
+/* Animation keyframes for extra smooth effect (optional) */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
